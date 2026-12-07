@@ -13,6 +13,15 @@ import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/ex
 
 const API_URL = 'https://api.anthropic.com/api/oauth/usage';
 
+// St.BoxLayout gained 'orientation' in GNOME 48 and dropped 'vertical' in 51.
+const HAS_ORIENTATION = !!GObject.Object.find_property.call(St.BoxLayout, 'orientation');
+
+function boxLayout(params, vertical) {
+    return new St.BoxLayout(HAS_ORIENTATION
+        ? {...params, orientation: vertical ? Clutter.Orientation.VERTICAL : Clutter.Orientation.HORIZONTAL}
+        : {...params, vertical});
+}
+
 const ClaudeUsageIndicator = GObject.registerClass(
 class ClaudeUsageIndicator extends PanelMenu.Button {
     _init(extensionPath, settings, openPreferences) {
@@ -142,11 +151,8 @@ class ClaudeUsageIndicator extends PanelMenu.Button {
     }
 
     _createMenu() {
-        const fiveHourBox = new St.BoxLayout({
-            style_class: 'claude-usage-section',
-            orientation: Clutter.Orientation.VERTICAL,
-        });
-        const fiveHourHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
+        const fiveHourBox = boxLayout({style_class: 'claude-usage-section'}, true);
+        const fiveHourHeader = boxLayout({}, false);
         const fiveHourLabel = new St.Label({
             text: '5-Hour Usage',
             style_class: 'claude-section-title',
@@ -185,11 +191,8 @@ class ClaudeUsageIndicator extends PanelMenu.Button {
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        const sevenDayBox = new St.BoxLayout({
-            style_class: 'claude-usage-section',
-            orientation: Clutter.Orientation.VERTICAL,
-        });
-        const sevenDayHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
+        const sevenDayBox = boxLayout({style_class: 'claude-usage-section'}, true);
+        const sevenDayHeader = boxLayout({}, false);
         const sevenDayLabel = new St.Label({
             text: '7-Day Usage',
             style_class: 'claude-section-title',
