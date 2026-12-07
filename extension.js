@@ -144,9 +144,9 @@ class ClaudeUsageIndicator extends PanelMenu.Button {
     _createMenu() {
         const fiveHourBox = new St.BoxLayout({
             style_class: 'claude-usage-section',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
         });
-        const fiveHourHeader = new St.BoxLayout({ vertical: false });
+        const fiveHourHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         const fiveHourLabel = new St.Label({
             text: '5-Hour Usage',
             style_class: 'claude-section-title',
@@ -187,9 +187,9 @@ class ClaudeUsageIndicator extends PanelMenu.Button {
 
         const sevenDayBox = new St.BoxLayout({
             style_class: 'claude-usage-section',
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
         });
-        const sevenDayHeader = new St.BoxLayout({ vertical: false });
+        const sevenDayHeader = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         const sevenDayLabel = new St.Label({
             text: '7-Day Usage',
             style_class: 'claude-section-title',
